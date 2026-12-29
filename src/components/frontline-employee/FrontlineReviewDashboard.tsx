@@ -150,7 +150,7 @@ export default function FrontlineReviewDashboard({authUser, frontline = null}: F
                 </div>
                 <hr className="mt-0" />
                 
-                <div className="d-flex justify-content-between">
+                <div className="">
                     <h3>Performance Reviews</h3>
 
                     {!loading && (

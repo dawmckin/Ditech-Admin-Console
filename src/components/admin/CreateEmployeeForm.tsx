@@ -89,6 +89,66 @@ export default function CreateEmployeeForm({supervisors, loading, onSubmit, onCa
             </Row> */}
 
             <Row className="mb-3">
+                <Form.Group as={Col} className="mb-3" controlId="user_role" md={6}>
+                    <Form.Label>
+                        <small>
+                            User Role
+                            {
+                                (employeeForm.user_role === null) &&
+                                <span className="text-danger"> *</span>
+                            }  
+                        </small>
+                    </Form.Label>                    
+                    <Form.Select 
+                        required
+                        name="user_role"
+                        value={employeeForm.user_role ?? ""}
+                        onChange={handleChange}
+                    >
+                        <option value='' hidden>Select User Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="frontline">Frontline</option>
+                        <option value="supervisor">Supervisor</option>
+                    </Form.Select>
+                    <Form.Control.Feedback type="invalid">
+                        Please select user role.
+                    </Form.Control.Feedback>
+                </Form.Group>
+
+                {
+                    (employeeForm.user_role === 'frontline') &&  
+                    <Form.Group as={Col} className="mb-3" controlId="supervisor_id">
+                        <Form.Label>
+                            <small>
+                                Supervisor
+                                {
+                                    (employeeForm.supervisor_id === null) &&
+                                    <span className="text-danger"> *</span>
+                                }
+                            </small>
+                        </Form.Label>                        
+                        <Form.Select 
+                            required
+                            isValid={validated && (employeeForm.user_role !== 'frontline' || employeeForm.supervisor_id !== null)}
+                            name="supervisor_id"
+                            value={employeeForm.supervisor_id ?? ""}
+                            onChange={handleChange}
+                        >
+                            <option value="" hidden>Select Supervisor</option>
+                            {
+                                supervisors.map(user => (
+                                    <option value={user.user_id}>{`${user.first_name} ${user.last_name}`}</option>
+                                ))
+                            }
+                        </Form.Select>
+                        <Form.Control.Feedback type="invalid">
+                            Please select supervisor.
+                        </Form.Control.Feedback>
+                    </Form.Group>
+                }
+            </Row>
+
+            <Row className="mb-3">
                 <Form.Group as={Col} controlId="first_name">
                     <Form.Label>
                         <small>
@@ -137,28 +197,32 @@ export default function CreateEmployeeForm({supervisors, loading, onSubmit, onCa
             </Row>
 
             <Row className="mb-3">
-                <Form.Group as={Col} controlId="email">
-                    <Form.Label>
-                        <small>
-                            Email
-                            {
-                                (employeeForm.email === '') &&
-                                <span className="text-danger"> *</span>
-                            }  
-                        </small>
-                    </Form.Label>
-                    <Form.Control
-                        required
-                        type="text"
-                        name="email"
-                        value={employeeForm.email}
-                        placeholder="Enter Email"
-                        onChange={handleChange}
-                    />    
-                    <Form.Control.Feedback type="invalid">
-                        Please enter email.
-                    </Form.Control.Feedback>                
-                </Form.Group>                    
+                {
+                    employeeForm.user_role !== 'frontline' &&
+                    <Form.Group as={Col} controlId="email">
+                        <Form.Label>
+                            <small>
+                                Email
+                                {
+                                    (employeeForm.email === '') &&
+                                    <span className="text-danger"> *</span>
+                                }  
+                            </small>
+                        </Form.Label>
+                        <Form.Control
+                            required
+                            type="text"
+                            name="email"
+                            value={employeeForm.email ?? ''}
+                            placeholder="Enter Email"
+                            onChange={handleChange}
+                        />    
+                        <Form.Control.Feedback type="invalid">
+                            Please enter email.
+                        </Form.Control.Feedback>                
+                    </Form.Group> 
+                }
+                   
                 <Form.Group as={Col} controlId="phone">
                     <Form.Label>
                         <small>
@@ -189,6 +253,7 @@ export default function CreateEmployeeForm({supervisors, loading, onSubmit, onCa
                         {employeeForm.phone.length > 0 ? 'Please enter valid phone number.' : 'Please enter phone number.'}
                     </Form.Control.Feedback>               
                 </Form.Group>
+
                 <Form.Group as={Col} controlId="password">
                     <Form.Label>
                         <small>
@@ -211,65 +276,6 @@ export default function CreateEmployeeForm({supervisors, loading, onSubmit, onCa
                         Please enter password.
                     </Form.Control.Feedback>
                 </Form.Group>
-            </Row>
-
-            <Row className="mb-3">
-                <Form.Group as={Col} className="mb-3" controlId="user_role">
-                    <Form.Label>
-                        <small>
-                            User Role
-                            {
-                                (employeeForm.user_role === null) &&
-                                <span className="text-danger"> *</span>
-                            }  
-                        </small>
-                    </Form.Label>                    
-                    <Form.Select 
-                        required
-                        name="user_role"
-                        value={employeeForm.user_role ?? ""}
-                        onChange={handleChange}
-                    >
-                        <option value='' hidden>Select User Role</option>
-                        <option value="admin">Admin</option>
-                        <option value="frontline">Frontline</option>
-                        <option value="supervisor">Supervisor</option>
-                    </Form.Select>
-                    <Form.Control.Feedback type="invalid">
-                        Please select user role.
-                    </Form.Control.Feedback>
-                </Form.Group>
-                {
-                    (employeeForm.user_role === 'frontline') &&  
-                    <Form.Group as={Col} className="mb-3" controlId="supervisor_id">
-                        <Form.Label>
-                            <small>
-                                Supervisor
-                                {
-                                    (employeeForm.supervisor_id === null) &&
-                                    <span className="text-danger"> *</span>
-                                }
-                            </small>
-                        </Form.Label>                        
-                        <Form.Select 
-                            required
-                            isValid={validated && (employeeForm.user_role !== 'frontline' || employeeForm.supervisor_id !== null)}
-                            name="supervisor_id"
-                            value={employeeForm.supervisor_id ?? ""}
-                            onChange={handleChange}
-                        >
-                            <option value="" hidden>Select Supervisor</option>
-                            {
-                                supervisors.map(user => (
-                                    <option value={user.user_id}>{`${user.first_name} ${user.last_name}`}</option>
-                                ))
-                            }
-                        </Form.Select>
-                        <Form.Control.Feedback type="invalid">
-                            Please select supervisor.
-                        </Form.Control.Feedback>
-                    </Form.Group>
-                }
 
                 <Form.Group as={Col} className="mb-3" controlId="start_date">
                     <Form.Label>
@@ -293,6 +299,53 @@ export default function CreateEmployeeForm({supervisors, loading, onSubmit, onCa
                     </Form.Control.Feedback>
                 </Form.Group>
             </Row>
+
+            {/* <Row className="mb-3">
+                <Form.Group as={Col} className="mb-3" controlId="start_date">
+                    <Form.Label>
+                        <small>
+                            Start Date
+                            {
+                                (employeeForm.start_date === null) &&
+                                <span className="text-danger"> *</span>
+                            }  
+                        </small>
+                    </Form.Label>                    
+                    <Form.Control 
+                        required
+                        type="date" 
+                        name="start_date"
+                        value={employeeForm.start_date ?? ""} 
+                        onChange={handleChange} 
+                    />
+                    <Form.Control.Feedback type="invalid">
+                        Please select start date.
+                    </Form.Control.Feedback>
+                </Form.Group>
+
+                <Form.Group as={Col} controlId="password">
+                    <Form.Label>
+                        <small>
+                            Password
+                            {
+                                (employeeForm.password === '') &&
+                                <span className="text-danger"> *</span>
+                            }  
+                        </small>
+                    </Form.Label>
+                    <Form.Control
+                        required
+                        type="text"
+                        name="password"
+                        value={employeeForm.password}
+                        placeholder="Enter Password"
+                        onChange={handleChange}
+                    />
+                    <Form.Control.Feedback type="invalid">
+                        Please enter password.
+                    </Form.Control.Feedback>
+                </Form.Group>
+            </Row> */}
             
             <div className="d-flex justify-content-end">
                 <Button variant="primary" type="submit" disabled={loading}>

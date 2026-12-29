@@ -265,6 +265,7 @@ Deno.serve(async (req) => {
                         user.user_id,
                         {
                             email: user.email,
+                            phone: user.phone,
                             user_metadata: {
                                 first_name: user.first_name,
                                 last_name: user.last_name,
