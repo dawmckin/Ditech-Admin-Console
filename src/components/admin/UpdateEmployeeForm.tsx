@@ -7,7 +7,6 @@ import formatPhoneNumber from "../../utils/format-phone";
 import type { User, UserRole } from "../../types/User";
 import Popover from "../common/Popover";
 import { useToast } from "../../context/ToastContext";
-import { previousDay } from "date-fns";
 
 interface UpdateEmployeeFormProps {
     user: User | null;
