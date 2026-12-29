@@ -2,7 +2,7 @@ import { supabase } from "../lib/supabase";
 import type { UpdateUserResponse, User, UserRole } from "../types/User";
 
 export interface CreateEmployeeData {
-    email: string;
+    email: string | null;
     phone: string;
     password: string;
     first_name: string;
@@ -15,7 +15,7 @@ export interface CreateEmployeeData {
 
 export interface UpdateEmployeeData {
     user_id: string;
-    email: string;
+    email?: string | null;
     phone: string;
     first_name: string;
     last_name: string;
